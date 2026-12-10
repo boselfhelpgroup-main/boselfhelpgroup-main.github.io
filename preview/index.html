@@ -323,8 +323,7 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // "Interested in joining?": sent to the BOSHG portal (Join Enquiries); the Treasurer replies by email
-  // preview: sends to the TEST portal
-  var ENQ_URL = 'https://script.google.com/macros/s/AKfycbyJNyqbOzxl_6RHgrXmxUXWhhfqdozTZJ9zUlnklplgadm_2ix8ceVtNmb_bc82sSMksw/exec';
+  var ENQ_URL = 'https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec';
   (function () {
     var f = document.getElementById('enqForm'), msg = document.getElementById('enqMsg'), btn = document.getElementById('enqBtn');
     function say(t, good) { msg.textContent = t; msg.className = 'msg ' + (good ? 'ok' : 'err'); }
