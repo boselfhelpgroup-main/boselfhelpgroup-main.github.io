@@ -3,49 +3,348 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BOSHG Member Portal</title>
-  <meta name="description" content="The member portal and Android app of B.O Welfare Self Help Group (BOSHG).">
-  <link rel="stylesheet" href="style.css">
+  <title>B.O Welfare Self Help Group (BOSHG) · One family, supporting one another</title>
+  <meta name="description" content="B.O Welfare Self Help Group (BOSHG) brings Bank Officers and Clerical Assistants together to support one another as one family: bereavement support, exit support and prudent investment of members' contributions.">
+  <meta name="theme-color" content="#003D4C">
+  <meta property="og:title" content="B.O Welfare Self Help Group (BOSHG)">
+  <meta property="og:description" content="One family, supporting one another. Bereavement and exit support for Bank Officers and Clerical Assistants.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 8 124 124'%3E%3Crect x='8' y='8' width='124' height='124' rx='30' fill='%23003D4C'/%3E%3Cpath d='M30 52 A40 40 0 0 1 110 52' fill='none' stroke='%237CC142' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='50' r='10' fill='%23fff'/%3E%3Cpath d='M52 108 V90 a18 18 0 0 1 36 0 V108 Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="brand">
-        <svg viewBox="8 8 124 124" aria-hidden="true"><rect x="8" y="8" width="124" height="124" rx="30" fill="#003D4C" stroke="rgba(255,255,255,.25)" stroke-width="2"/><path d="M30 52 A40 40 0 0 1 110 52" fill="none" stroke="#7CC142" stroke-width="7" stroke-linecap="round"/><circle cx="70" cy="50" r="10" fill="#fff"/><circle cx="44" cy="68" r="8.5" fill="#fff" opacity=".9"/><circle cx="96" cy="68" r="8.5" fill="#fff" opacity=".9"/><path d="M52 108 V90 a18 18 0 0 1 36 0 V108 Z" fill="#fff"/><path d="M26 108 V93 a15 15 0 0 1 22 -13 a22 22 0 0 0 -6 16 V108 Z" fill="#fff" opacity=".9"/><path d="M114 108 V93 a15 15 0 0 0 -22 -13 a22 22 0 0 1 6 16 V108 Z" fill="#fff" opacity=".9"/><rect x="26" y="112" width="88" height="5" rx="2.5" fill="#7CC142"/></svg>
-        <div><b>BO Welfare Group</b><span>Member Portal</span></div>
-      </div>
-      <h1>Your welfare account, in one secure place</h1>
-      <p class="lead">The member portal of B.O Welfare Self Help Group (BOSHG) brings together Bank Officers and Clerical Assistants who support one another as one family.</p>
-      <a class="btn" href="https://boselfhelpgroup-main.github.io/portal">Open the member portal</a>
+
+<!-- ═════════ Header ═════════ -->
+<header class="top" id="top">
+  <div class="topbar">
+    <div class="wrap row">
+      <span>Bank Officers &amp; Clerical Assistants · One family, supporting one another</span>
+      <a href="mailto:boselfhelpgroup@gmail.com">boselfhelpgroup@gmail.com</a>
     </div>
-  </header>
-
-  <main class="wrap">
-    <section>
-      <h2>What members can do</h2>
-      <ul class="grid">
-        <li><b>View your statement</b>Your contributions and account history.</li>
-        <li><b>Check your beneficiaries</b>See who is declared on your record.</li>
-        <li><b>Update your details</b>Keep your phone number and email current.</li>
-        <li><b>Download reports</b>Reports the Welfare shares with all members.</li>
-        <li><b>Find your membership number</b>Look it up with your Bank Staff Number.</li>
-        <li><b>Apply to join</b>New members can apply online.</li>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap row">
+      <a class="logo" href="#top" aria-label="BOSHG home">
+        <svg viewBox="8 8 124 124" aria-hidden="true"><rect x="8" y="8" width="124" height="124" rx="30" fill="#003D4C"/><path d="M30 52 A40 40 0 0 1 110 52" fill="none" stroke="#7CC142" stroke-width="7" stroke-linecap="round"/><circle cx="70" cy="50" r="10" fill="#fff"/><circle cx="44" cy="68" r="8.5" fill="#fff" opacity=".9"/><circle cx="96" cy="68" r="8.5" fill="#fff" opacity=".9"/><path d="M52 108 V90 a18 18 0 0 1 36 0 V108 Z" fill="#fff"/><path d="M26 108 V93 a15 15 0 0 1 22 -13 a22 22 0 0 0 -6 16 V108 Z" fill="#fff" opacity=".9"/><path d="M114 108 V93 a15 15 0 0 0 -22 -13 a22 22 0 0 1 6 16 V108 Z" fill="#fff" opacity=".9"/><rect x="26" y="112" width="88" height="5" rx="2.5" fill="#7CC142"/></svg>
+        <span><b>BO Welfare Group</b><small>Self Help Group</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" onclick="toggleMenu(this)"><span></span><span></span><span></span><i class="sr">Menu</i></button>
+      <ul id="menu" class="menu">
+        <li><a href="#about">Who we are</a></li>
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#join">How to join</a></li>
+        <li><a href="#founders">Founders</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="menu-cta"><a class="btn btn-green" href="#enquire">Interested in joining?</a></li>
       </ul>
-    </section>
+    </div>
+  </nav>
+</header>
 
-    <section>
-      <h2>The BOSHG Android app</h2>
-      <p>The app gives members the same portal on their phone. The first time it opens, the member signs in with their Google account so the Welfare can confirm the phone belongs to them. After that they sign in with their Membership Number and PIN as usual.</p>
-    </section>
+<!-- ═════════ Hero slider ═════════ -->
+<section class="hero" aria-label="Welcome">
+  <div class="slide s1 on" style="background-image:url('img/hero-1.jpg')">
+    <div class="wrap"><div class="cap">
+      <p class="kicker">B.O Welfare Self Help Group</p>
+      <h1>One family,<br>supporting one another.</h1>
+      <p>Bank Officers and Clerical Assistants standing together in the moments that matter most.</p>
+      <div class="cap-btns"><a class="btn btn-green" href="#enquire">Interested in joining?</a><a class="btn btn-ghost" href="#join">How to join</a></div>
+    </div></div>
+  </div>
+  <div class="slide s2" style="background-image:url('img/hero-2.jpg')">
+    <div class="wrap"><div class="cap">
+      <p class="kicker">Member support</p>
+      <h1>There for you in<br>times of loss.</h1>
+      <p>Support when a member or a declared family member passes away, and when a member leaves the Bank's employment.</p>
+      <div class="cap-btns"><a class="btn btn-green" href="#benefits">How we support members</a></div>
+    </div></div>
+  </div>
+  <div class="slide s3">
+    <div class="wrap"><div class="cap">
+      <p class="kicker">Prudent investment</p>
+      <h1>Your contributions,<br>safely managed.</h1>
+      <p>Surplus funds are invested in secure, low-risk assets, and every member's records are kept openly and accurately.</p>
+      <div class="cap-btns"><a class="btn btn-green" href="#enquire">Ask us about joining</a></div>
+    </div></div>
+  </div>
+  <div class="dots" role="tablist" aria-label="Choose a slide">
+    <button type="button" class="on" aria-label="Slide 1" onclick="go(0)"></button>
+    <button type="button" aria-label="Slide 2" onclick="go(1)"></button>
+    <button type="button" aria-label="Slide 3" onclick="go(2)"></button>
+  </div>
+</section>
 
-    <section>
-      <h2>Contact</h2>
-      <p>B.O Welfare Self Help Group · <a href="mailto:boselfhelpgroup@gmail.com">boselfhelpgroup@gmail.com</a></p>
-    </section>
-  </main>
+<!-- ═════════ Stats strip ═════════ -->
+<section class="stats" aria-label="At a glance">
+  <div class="wrap grid4">
+    <div><b>Bereavement</b><span>support for members and declared family</span></div>
+    <div><b>Exit support</b><span>on leaving the Bank's employment</span></div>
+    <div><b>Elected</b><span>Committee under a written Constitution</span></div>
+    <div><b>Nov – Dec</b><span>new members accepted each year</span></div>
+  </div>
+</section>
 
-  <footer class="wrap">
-    <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · © B.O Welfare Self Help Group
-  </footer>
+<main>
+
+<!-- ═════════ Who we are ═════════ -->
+<section class="sec" id="about">
+  <div class="wrap two">
+    <div>
+      <p class="kicker dark">Who we are</p>
+      <h2>A welfare group built by colleagues, for colleagues</h2>
+      <p>B.O Welfare Self Help Group (BOSHG) brings Bank Officers and Clerical Assistants together to support one another as one family. Members pay a small monthly subscription, and the Welfare stands with them when a member or a declared family member passes away, or when a member leaves employment through dismissal or termination.</p>
+      <p>The Welfare is run by an elected Committee under its Constitution. Every member can see their own statement, beneficiaries and claims at any time.</p>
+    </div>
+    <div class="callout">
+      <h3>The challenge we answer</h3>
+      <p>Loss and sudden exit from employment come without warning, and the costs that follow fall on one family at the hardest moment.</p>
+      <h3>Our answer</h3>
+      <p>Many colleagues each giving a little every month, so that no member faces those moments alone.</p>
+      <ul class="ticks">
+        <li>Support in bereavement</li>
+        <li>Support on exit from employment</li>
+        <li>Transparent records for every member</li>
+        <li>Funds invested prudently</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Objectives ═════════ -->
+<section class="sec tint" id="objectives">
+  <div class="wrap">
+    <p class="kicker dark center">Our objectives</p>
+    <h2 class="center">What the Welfare stands for</h2>
+    <div class="cards4">
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 19c0-3 2.5-5 5-5s5 2 5 5m0 0c0-3 2.5-5 5-5s5 2 5 5"/></svg></span>
+        <h3>Unity &amp; Solidarity</h3>
+        <p>Foster cooperation among the Bank Officer fraternity within the Bank.</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21Z"/></svg></span>
+        <h3>One Cohesive Family</h3>
+        <p>Cultivate belonging and teamwork among all BO members.</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></span>
+        <h3>Member Support</h3>
+        <p>Assistance during bereavement and exit from employment at the Bank.</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+        <h3>Prudent Investment</h3>
+        <p>Invest surplus funds in secure, low-risk assets to safeguard members' contributions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Benefits ═════════ -->
+<section class="sec" id="benefits">
+  <div class="wrap">
+    <p class="kicker dark center">Benefits</p>
+    <h2 class="center">How the Welfare supports you</h2>
+    <p class="center narrow">Support is given for the people declared on your beneficiary record, as set out in the Constitution.</p>
+    <div class="cards4 benefits">
+      <article class="card amt"><h3>Death of a member</h3><p>Support to the member's next of kin.</p></article>
+      <article class="card amt"><h3>Close family</h3><p>Death of a declared spouse, child (up to four) or biological parent.</p></article>
+      <article class="card amt"><h3>Parents-in-law</h3><p>Death of a declared parent-in-law (up to two).</p></article>
+      <article class="card amt"><h3>Exit from employment</h3><p>Dismissal or termination of contract.</p></article>
+    </div>
+    <p class="note">Keep your subscription up to date so that you always qualify in full. A member who is behind on payments must clear the arrears first.</p>
+  </div>
+</section>
+
+<!-- ═════════ How to join ═════════ -->
+<section class="sec tint" id="join">
+  <div class="wrap two">
+    <div>
+      <p class="kicker dark">Membership</p>
+      <h2>How to join</h2>
+      <ol class="steps">
+        <li><b>Check you can join</b>Any Bank Officer or Clerical Assistant may apply.</li>
+        <li><b>Send an enquiry</b>Fill in the form below. The Treasurer replies by email with how to apply. New membership is accepted in November and December each year.</li>
+        <li><b>Pay the entrance fee</b>KES 1,000 plus six months' subscription in advance.</li>
+        <li><b>Committee approval</b>The Committee approves your membership and you receive your membership number.</li>
+        <li><b>Benefits begin</b>After a waiting period of six months (staff employed by 1 September 2024) or three months (staff employed after that date).</li>
+      </ol>
+      <a class="btn btn-teal" href="#enquire">Interested? Send an enquiry</a>
+    </div>
+    <div class="callout">
+      <h3>Monthly subscription</h3>
+      <p class="big">KES 200 <small>a month</small></p>
+      <ul class="ticks">
+        <li>Pay no later than the 25th of each month.</li>
+        <li>Late payment attracts a KES 100 penalty, and a further KES 300 if still unpaid after 10 days.</li>
+        <li>Missing payments for more than three months in a row ends membership.</li>
+        <li>Pay by M-Pesa. Payment details are given to you when you join.</li>
+      </ul>
+      <h3>Leaving the Welfare</h3>
+      <p>You may resign by writing to the Secretary. Membership ends on leaving the Bank's employment; promotion or transfer does not end it. Subscriptions are not refunded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Why BOSHG ═════════ -->
+<section class="sec" id="why">
+  <div class="wrap two">
+    <div class="photo" style="background-image:url('img/hero-2.jpg')" role="img" aria-label="Members at a BOSHG meeting"></div>
+    <div>
+      <p class="kicker dark">Trust · Transparency · Togetherness</p>
+      <h2>Why BOSHG?</h2>
+      <p>The Welfare is owned by its members and run openly, so every shilling can be accounted for.</p>
+      <ul class="ticks">
+        <li>An elected Committee working under a written Constitution</li>
+        <li>Your own statement, beneficiaries and claims online, any time</li>
+        <li>Claims paid at the amounts set in the Constitution, never guessed</li>
+        <li>Your information kept secure and seen only by officials who need it</li>
+        <li>Surplus funds invested in secure, low-risk assets</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Founders ═════════ -->
+<section class="sec tint" id="founders">
+  <div class="wrap">
+    <p class="kicker dark center">Where it began</p>
+    <h2 class="center">Our founders</h2>
+    <p class="center narrow">The colleagues who came together to start the Welfare and lay its foundation.</p>
+    <div class="people">
+      <article class="person"><div class="pic" aria-hidden="true"></div><h3>Name to be added</h3><p>Founding member</p></article>
+      <article class="person"><div class="pic" aria-hidden="true"></div><h3>Name to be added</h3><p>Founding member</p></article>
+      <article class="person"><div class="pic" aria-hidden="true"></div><h3>Name to be added</h3><p>Founding member</p></article>
+      <article class="person"><div class="pic" aria-hidden="true"></div><h3>Name to be added</h3><p>Founding member</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Take part (call to action band) ═════════ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker center">Every member makes the family stronger</p>
+    <h2 class="center">How you can take part</h2>
+    <div class="cards4 light">
+      <a class="card" href="#enquire"><h3>Join</h3><p>Apply in November or December and become part of the family.</p></a>
+      <div class="card"><h3>Stay up to date</h3><p>Pay your KES 200 by the 25th so you always qualify in full.</p></div>
+      <div class="card"><h3>Declare your family</h3><p>Keep your beneficiaries current so support reaches the right people.</p></div>
+      <a class="card" href="#enquire"><h3>Ask us</h3><p>Have a question about joining? Send it and the Treasurer will reply by email.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Interested in joining? (form → the portal's Join Enquiries, Enquiries.gs) ═════════ -->
+<section class="sec" id="enquire">
+  <div class="wrap two">
+    <div>
+      <p class="kicker dark">Interested in joining?</p>
+      <h2>Send us an enquiry</h2>
+      <p>Fill in your details and the Treasurer will reply to you by email with how to apply and what to bring.</p>
+      <ul class="ticks">
+        <li>Open to Bank Officers and Clerical Assistants</li>
+        <li>New membership is accepted in November and December each year</li>
+        <li>You get an email at once confirming we received your enquiry</li>
+      </ul>
+      <p class="small-print">Prefer email? Write to <a href="mailto:boselfhelpgroup@gmail.com">boselfhelpgroup@gmail.com</a>.</p>
+    </div>
+    <form class="callout enq" id="enqForm" novalidate>
+      <label>Full name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <div class="pair">
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="100" required></label>
+        <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="07XX XXX XXX" required></label>
+      </div>
+      <div class="pair">
+        <label>Staff number <i>(optional)</i><input name="staffNo" maxlength="20"></label>
+        <label>Branch / department <i>(optional)</i><input name="branch" maxlength="80"></label>
+      </div>
+      <label>Your message <i>(optional)</i><textarea name="message" rows="4" maxlength="1000" placeholder="Anything you would like to ask"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="consent"><span>I agree that BOSHG may keep these details and contact me about membership (<a href="privacy.html">privacy policy</a>).</span></label>
+      <p class="msg" id="enqMsg" role="status" aria-live="polite"></p>
+      <button class="btn btn-green" type="submit" id="enqBtn">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ═════════ Footer ═════════ -->
+<footer class="foot" id="contact">
+  <div class="wrap cols">
+    <div>
+      <h4>B.O Welfare Self Help Group</h4>
+      <p>Bringing Bank Officers and Clerical Assistants together to support one another as one family.</p>
+      <p><a href="mailto:boselfhelpgroup@gmail.com">boselfhelpgroup@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <ul>
+        <li><a href="#about">Who we are</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#join">How to join</a></li>
+        <li><a href="#enquire">Interested in joining?</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Stay safe</h4>
+      <p>BOSHG will never ask for your PIN or ask you to send money through this website. The official website is <b>www.boshg.co.ke</b>.</p>
+    </div>
+  </div>
+  <div class="copy wrap">© <span id="yr">2026</span> B.O Welfare Self Help Group. All rights reserved.</div>
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+</footer>
+
+<script>
+  // hero slider: changes every 7 seconds, dots to jump, pauses when the tab is hidden
+  var slides = document.querySelectorAll('.hero .slide'), dots = document.querySelectorAll('.hero .dots button'), cur = 0, timer;
+  function go(i) {
+    slides[cur].classList.remove('on'); dots[cur].classList.remove('on');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add('on'); dots[cur].classList.add('on');
+    clearInterval(timer); timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 7000);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) go(0);
+  // phone menu
+  function toggleMenu(b) { var open = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', open); }
+  document.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('menu-open'); }); });
+  // header shadow once scrolled
+  window.addEventListener('scroll', function () { document.body.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // "Interested in joining?": sent to the BOSHG portal (Join Enquiries); the Treasurer replies by email
+  var ENQ_URL = 'https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec';
+  (function () {
+    var f = document.getElementById('enqForm'), msg = document.getElementById('enqMsg'), btn = document.getElementById('enqBtn');
+    function say(t, good) { msg.textContent = t; msg.className = 'msg ' + (good ? 'ok' : 'err'); }
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = function (n) { return f.elements[n].value.trim(); };
+      var e = { name: v('name'), email: v('email'), phone: v('phone'), staffNo: v('staffNo'), branch: v('branch'), message: v('message'), website: v('website'), consent: f.elements.consent.checked };
+      if (e.name.length < 3) return say('Please enter your full name.'), f.elements.name.focus();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return say('Please enter a valid email address: the reply is sent there.'), f.elements.email.focus();
+      if (!/^(\+?254|0)?[17]\d{8}$/.test(e.phone.replace(/[\s\-()]/g, ''))) return say('Please enter a valid Kenyan mobile number, e.g. 0712 345 678.'), f.elements.phone.focus();
+      if (!e.consent) return say('Please tick the box to agree that we may contact you.');
+      btn.disabled = true; btn.textContent = 'Sending…'; say('', true);
+      fetch(ENQ_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: '__enquiry', enquiry: e }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var r = d && d.result;
+          if (r && r.success) { f.reset(); say(r.msg, true); }
+          else say((r && r.msg) || (d && d.error && (d.error.message || d.error)) || 'Sorry, your enquiry could not be sent. Please try again.');
+        })
+        .catch(function () { say('Sorry, your enquiry could not be sent. Please check your connection, or email boselfhelpgroup@gmail.com.'); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send enquiry'; });
+    });
+  })();
+</script>
 </body>
 </html>
