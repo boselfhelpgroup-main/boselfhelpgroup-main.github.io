@@ -1,13 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>BOSHG Member Portal</title>
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec">
-<link rel="stylesheet" href="../style.css">
-<script>location.replace("https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec");</script>
+<meta name="description" content="BOSHG Member Portal: sign in with your membership number and PIN.">
+<meta name="theme-color" content="#003D4C">
+<meta name="referrer" content="no-referrer">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+  #portal { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 16px system-ui, sans-serif; color: #003D4C; }
+</style>
 </head><body>
-<main style="max-width:560px;margin:15vh auto;padding:0 16px;font-family:sans-serif;text-align:center">
-<h1>BOSHG Member Portal</h1>
-<p>Opening the portal… If nothing happens, <a href="https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec">tap here to open it</a>.</p>
-</main></body></html>
+<div id="wait">Opening the BOSHG Member Portal…</div>
+<iframe id="portal" title="BOSHG Member Portal" allow="clipboard-read; clipboard-write; fullscreen; web-share"></iframe>
+<noscript><p style="position:fixed;inset:0;background:#fff;padding:20px;font-family:sans-serif">Please turn on JavaScript to use the BOSHG Member Portal.</p></noscript>
+<script>
+  // The portal (Google Apps Script) is shown full screen inside this page, so the address bar shows only this
+  // site's address. Only ?admin=1 (super admin while the portal is offline) is passed on.
+  var PORTAL = "https://script.google.com/macros/s/AKfycbwK85-8bOA9_0WiiiVrj9SJxnI8FZUE26RO0dPZyqrvf02oLG7NzSYlx4bgWtuNBTDBjg/exec";
+  var f = document.getElementById("portal"), admin = /[?&]admin=1(&|$)/.test(location.search);
+  f.onload = function () { var w = document.getElementById("wait"); if (w) w.remove(); };
+  f.src = PORTAL + (admin ? "?admin=1" : "");
+</script>
+</body></html>
