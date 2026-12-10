@@ -151,8 +151,26 @@ body.scrolled .to-top { opacity: 1; pointer-events: auto; }
   body.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .band { background-attachment: scroll; }
 }
+/* "Interested in joining?" form */
+.enq label { display: block; font-weight: 600; font-size: 14px; color: var(--teal); margin-bottom: 14px; }
+.enq label i { font-style: normal; font-weight: 400; color: var(--mute); }
+.enq input, .enq textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px 14px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.enq input:focus, .enq textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(124,193,66,.25); }
+.enq textarea { resize: vertical; }
+.enq .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.enq .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink); }
+.enq .check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--teal); }
+.enq .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enq .btn { border: 0; cursor: pointer; font-size: 16px; }
+.enq .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.enq .msg { margin: 0 0 14px; font-size: 15px; }
+.enq .msg:empty { display: none; }
+.enq .msg.ok { color: var(--green-d); font-weight: 600; }
+.enq .msg.err { color: #B3261E; font-weight: 600; }
+.small-print { font-size: 14px; }
 /* phones */
 @media (max-width: 600px) {
+  .enq .pair { grid-template-columns: 1fr; gap: 0; }
   .topbar span { display: none; }
   .topbar .row { justify-content: center; }
   .grid4 { grid-template-columns: 1fr 1fr; }
