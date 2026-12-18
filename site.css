@@ -184,3 +184,22 @@ body.scrolled .to-top { opacity: 1; pointer-events: auto; }
   .slide::before { background: linear-gradient(180deg, rgba(0,40,50,.75), rgba(0,61,76,.9)); }
   .photo { min-height: 240px; }
 }
+
+/* The BOSHG app: phone screenshots (no download here: members get it from the member portal) */
+.app-sec { background: linear-gradient(160deg, var(--teal) 0%, var(--teal-2) 55%, var(--teal-3) 100%); color: #fff; overflow: hidden; }
+.app-sec h2 { color: #fff; }
+.app-sec p { color: rgba(255,255,255,.82); }
+.app-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: center; margin-bottom: 40px; }
+.ticks.light li { color: rgba(255,255,255,.92); }
+.app-groups { display: grid; grid-template-columns: 2fr 4fr; gap: 28px; }
+.app-group h3 { color: var(--green); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; margin: 0 0 14px; }
+.phones { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; }
+.phone { margin: 0; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 26px; border: 6px solid #0b1f26; box-shadow: 0 18px 40px rgba(0,0,0,.35); background: #0b1f26; }
+.phone figcaption { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 10px; line-height: 1.4; }
+.app-note { font-size: 13px; margin: 28px 0 0; color: rgba(255,255,255,.6) !important; }
+@media (max-width: 900px) {
+  .app-intro, .app-groups { grid-template-columns: 1fr; }
+  .phones { grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+  .phone { scroll-snap-align: start; }
+}
