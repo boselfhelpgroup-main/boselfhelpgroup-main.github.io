@@ -154,9 +154,11 @@ body.scrolled .to-top { opacity: 1; pointer-events: auto; }
 /* "Interested in joining?" form */
 .enq label { display: block; font-weight: 600; font-size: 14px; color: var(--teal); margin-bottom: 14px; }
 .enq label i { font-style: normal; font-weight: 400; color: var(--mute); }
-.enq input, .enq textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px 14px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-.enq input:focus, .enq textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(124,193,66,.25); }
+.enq input, .enq textarea, .enq select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px 14px; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.enq input:focus, .enq textarea:focus, .enq select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(124,193,66,.25); }
 .enq textarea { resize: vertical; }
+.enq select { appearance: auto; min-height: 46px; }
+.enq small.hint { display: block; margin-top: 5px; font-size: 12px; font-weight: 400; color: var(--mute); }
 .enq .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .enq .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink); }
 .enq .check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--teal); }
@@ -203,3 +205,4 @@ body.scrolled .to-top { opacity: 1; pointer-events: auto; }
   .phones { grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
   .phone { scroll-snap-align: start; }
 }
+.enq [hidden] { display: none; }

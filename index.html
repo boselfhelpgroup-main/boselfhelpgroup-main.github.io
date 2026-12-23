@@ -292,8 +292,12 @@
     <form class="callout enq" id="enqForm" novalidate>
       <label>Full name<input name="name" autocomplete="name" maxlength="80" required></label>
       <div class="pair">
-        <label>Email<input name="email" type="email" autocomplete="email" maxlength="100" required></label>
+        <label>Gmail address<input name="email" type="email" autocomplete="email" maxlength="100" placeholder="yourname@gmail.com" pattern="[^@\s]+@(gmail|googlemail)\.com" required><small class="hint">Gmail only: our reply is sent here.</small></label>
         <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="07XX XXX XXX" required></label>
+      </div>
+      <div class="pair">
+        <label>Your role<select name="role" required onchange="document.getElementById('enqOther').hidden = this.value !== 'Other'"><option value="">Choose your role</option><option>Bank Officer</option><option>Clerical Assistant</option><option value="Other">Other</option></select></label>
+        <label id="enqOther" hidden>Which role?<input name="roleOther" maxlength="60" placeholder="e.g. Customer Service Officer"></label>
       </div>
       <div class="pair">
         <label>Staff number <i>(optional)</i><input name="staffNo" maxlength="20"></label>
@@ -369,9 +373,12 @@
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var v = function (n) { return f.elements[n].value.trim(); };
-      var e = { name: v('name'), email: v('email'), phone: v('phone'), staffNo: v('staffNo'), branch: v('branch'), message: v('message'), website: v('website'), consent: f.elements.consent.checked };
+      var e = { name: v('name'), email: v('email').toLowerCase(), role: v('role'), roleOther: v('roleOther'), phone: v('phone'), staffNo: v('staffNo'), branch: v('branch'), message: v('message'), website: v('website'), consent: f.elements.consent.checked };
       if (e.name.length < 3) return say('Please enter your full name.'), f.elements.name.focus();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return say('Please enter a valid email address: the reply is sent there.'), f.elements.email.focus();
+      if (!/^[a-z0-9][a-z0-9.+_-]*@(gmail|googlemail)\.com$/.test(e.email)) return say('Please use a Gmail address (ending in @gmail.com): our replies are sent there.'), f.elements.email.focus();
+      if (!e.role) return say('Please choose your role.'), f.elements.role.focus();
+      if (e.role === 'Other' && e.roleOther.length < 2) return say('Please type your role.'), f.elements.roleOther.focus();
       if (!/^(\+?254|0)?[17]\d{8}$/.test(e.phone.replace(/[\s\-()]/g, ''))) return say('Please enter a valid Kenyan mobile number, e.g. 0712 345 678.'), f.elements.phone.focus();
       if (!e.consent) return say('Please tick the box to agree that we may contact you.');
       btn.disabled = true; btn.textContent = 'Sending…'; say('', true);
@@ -379,7 +386,7 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           var r = d && d.result;
-          if (r && r.success) { f.reset(); say(r.msg, true); }
+          if (r && r.success) { f.reset(); document.getElementById('enqOther').hidden = true; say(r.msg, true); }
           else say((r && r.msg) || (d && d.error && (d.error.message || d.error)) || 'Sorry, your enquiry could not be sent. Please try again.');
         })
         .catch(function () { say('Sorry, your enquiry could not be sent. Please check your connection, or email boselfhelpgroup@gmail.com.'); })
