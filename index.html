@@ -361,6 +361,9 @@
   // phone menu
   function toggleMenu(b) { var open = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', open); }
   document.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('menu-open'); }); });
+  // the sticky header's real height (it changes with the window): menu links stop just below it
+  function topH() { var t = document.getElementById('top'); if (t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px'); }
+  topH(); window.addEventListener('resize', topH);
   // header shadow once scrolled
   window.addEventListener('scroll', function () { document.body.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
   document.getElementById('yr').textContent = new Date().getFullYear();
